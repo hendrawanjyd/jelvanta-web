@@ -5,19 +5,14 @@ import Link from "next/link";
 import gsap from "gsap";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Destination, formatRupiah, getDestinations } from "@/lib/api";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Clock,
-  Users,
   Compass,
   Shield,
   Calendar,
   Mail,
-  ChevronLeft,
-  ChevronRight,
   Ticket,
 } from "lucide-react";
 
@@ -26,47 +21,73 @@ const SOROTAN_DESTINASI = [
     id: "sorotan-1",
     url: "https://plus.unsplash.com/premium_photo-1723921232154-574f9172f3f4?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     judulBaris1: "Warisan Budaya",
-    judulBaris2: "Penuh Warna",
-    lokasi: "Tradisi & Budaya Nusantara",
+    judulBaris2: "Pulau Bali",
+    lokasi: "Pulau Dewata, Bali",
     deskripsi:
-      "Abadikan setiap momen di tengah kekayaan tradisi, perayaan penuh warna, dan kisah budaya lokal yang dirancang khusus untuk perjalanan personal Anda.",
-    tautanLabel: "Jelajahi Pengalaman Budaya Terbaik",
+      "Abadikan setiap momen di tengah kekayaan tradisi, perayaan penuh warna, dan pesona budaya lokal dalam perjalanan privat yang dirancang khusus di Bali.",
+    tautanLabel: "Jelajahi Pengalaman Budaya Bali",
     tautanHref: "/destinations",
   },
   {
     id: "sorotan-2",
-    url: "https://images.unsplash.com/photo-1634671813653-c817a18c2398?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    judulBaris1: "Peristirahatan Privat",
-    judulBaris2: "Di Atas Lautan",
-    lokasi: "Vila Terapung Nusantara",
+    url: "https://cdn.phototourl.com/anon/2026-12-01-e140394e-6703-4508-b61e-d184be07f988.jpg",
+    judulBaris1: "Pesona Klasik",
+    judulBaris2: "Kota Yogyakarta",
+    lokasi: "Malioboro, Yogyakarta",
     deskripsi:
-      "Bangun di atas perairan sebening kristal bersama vila kayu privat, hamparan pasir putih, dan ketenangan pulau tropis yang jauh dari hiruk pikuk keseharian.",
-    tautanLabel: "Jelajahi Peristirahatan Pulau Terbaik",
+      "Susuri sudut kota bersejarah dengan andong tradisional, rasakan kehangatan budaya Jawa, dan nikmati ketenangan perjalanan privat di jantung Yogyakarta.",
+    tautanLabel: "Jelajahi Wisata Budaya Yogyakarta",
     tautanHref: "/destinations",
   },
   {
     id: "sorotan-3",
-    url: "https://images.unsplash.com/photo-1560477936-d27e03b6cb55?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    judulBaris1: "Eksplorasi Bahari",
-    judulBaris2: "Taman Laut Jernih",
-    lokasi: "Perairan Tropis Nusantara",
+    url: "https://plus.unsplash.com/premium_photo-1683910767532-3a25b821f7ae?q=80&w=808&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    judulBaris1: "Surga Bawah Laut",
+    judulBaris2: "Raja Ampat",
+    lokasi: "Kepulauan Raja Ampat",
     deskripsi:
-      "Berlayar menuju gugusan terumbu karang alami dengan perahu privat, menyelam di perairan biru toska yang jernih, dan nikmati petualangan laut tak terlupakan.",
-    tautanLabel: "Jelajahi Ekspedisi Bahari Terbaik",
+      "Menyelam di perairan sebening kristal dan jelajahi terumbu karang terkaya di dunia dengan pengalaman bahari privat yang tak terlupakan di Raja Ampat.",
+    tautanLabel: "Jelajahi Wisata Bahari Raja Ampat",
     tautanHref: "/destinations",
+  },
+];
+
+const DESTINASI_POPULER = [
+  {
+    id: "populer-1",
+    nama: "Labuan Bajo",
+    gambar:
+      "https://images.unsplash.com/photo-1657788405193-c2039edaad6b?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
+  {
+    id: "populer-2",
+    nama: "Raja Ampat",
+    gambar:
+      "https://images.unsplash.com/photo-1650509570418-5a9ca4aa01a3?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
+  {
+    id: "populer-3",
+    nama: "Bali",
+    gambar:
+      "https://images.unsplash.com/photo-1501179691627-eeaa65ea017c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
+  {
+    id: "populer-4",
+    nama: "Yogyakarta",
+    gambar:
+      "https://plus.unsplash.com/premium_photo-1700954878958-30363bc9ec5c?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
+  {
+    id: "populer-5",
+    nama: "Bromo",
+    gambar:
+      "https://images.unsplash.com/photo-1602154663343-89fe0bf541ab?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
 ];
 
 export default function HomePage() {
   const heroBoxRef = useRef<HTMLDivElement>(null);
-
   const [indexSorotan, setIndexSorotan] = useState(0);
-  const [daftarDestinasi, setDaftarDestinasi] = useState<Destination[]>([]);
-  const [sedangMemuat, setSedangMemuat] = useState(true);
-  const [pesanError, setPesanError] = useState<string | null>(null);
-  const [slidePerDestinasi, setSlidePerDestinasi] = useState<
-    Record<number, number>
-  >({});
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -77,39 +98,6 @@ export default function HomePage() {
       );
     });
     return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    let aktif = true;
-
-    async function muatDestinasi() {
-      try {
-        setSedangMemuat(true);
-        setPesanError(null);
-        const data = await getDestinations();
-        if (aktif) {
-          setDaftarDestinasi(data);
-        }
-      } catch (err) {
-        if (aktif) {
-          setPesanError(
-            err instanceof Error
-              ? err.message
-              : "Gagal memuat daftar destinasi dari server"
-          );
-        }
-      } finally {
-        if (aktif) {
-          setSedangMemuat(false);
-        }
-      }
-    }
-
-    muatDestinasi();
-
-    return () => {
-      aktif = false;
-    };
   }, []);
 
   const pindahSorotan = (targetIndex: number) => {
@@ -123,31 +111,8 @@ export default function HomePage() {
     setIndexSorotan(targetIndex);
   };
 
-  const geserFotoDestinasi = (
-    idDestinasi: number,
-    arah: "kiri" | "kanan",
-    totalFoto: number
-  ) => {
-    setSlidePerDestinasi((prev) => {
-      const indexSekarang = prev[idDestinasi] || 0;
-      const indexBaru =
-        arah === "kanan"
-          ? (indexSekarang + 1) % totalFoto
-          : (indexSekarang - 1 + totalFoto) % totalFoto;
-      return { ...prev, [idDestinasi]: indexBaru };
-    });
-  };
-
-  const pilihTitikFoto = (idDestinasi: number, indexTarget: number) => {
-    setSlidePerDestinasi((prev) => ({
-      ...prev,
-      [idDestinasi]: indexTarget,
-    }));
-  };
-
   const bisaMundur = indexSorotan > 0;
   const bisaMaju = indexSorotan < SOROTAN_DESTINASI.length - 1;
-  const destinasiUnggulan = daftarDestinasi.slice(0, 3);
 
   return (
     <div className="min-h-screen bg-[#0B2528] text-[#F5F3ED]">
@@ -182,7 +147,7 @@ export default function HomePage() {
       <div className="relative z-10 bg-[#EFECE4] shadow-[0_-25px_60px_rgba(11,37,40,0.35)]">
         <section
           id="destinasi"
-          className="relative bg-[#EFECE4] text-[#2B2B28] py-16 md:py-24 overflow-hidden"
+          className="relative bg-[#EFECE4] text-[#2B2B28] pt-14 pb-12 md:pt-20 md:pb-16 overflow-hidden"
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <div className="relative">
@@ -322,212 +287,67 @@ export default function HomePage() {
 
         <section
           id="paket"
-          className="bg-[#EFECE4] text-[#1E2623] py-24 md:py-32 border-t border-[#0B2528]/10"
+          className="bg-[#F5F3ED] text-[#1E2623] py-14 md:py-16 border-t border-[#0B2528]/8"
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-16">
-            <div className="mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <div className="space-y-2">
-                <p className="font-script text-2xl sm:text-[28px] text-[#537C78]">
-                  Kurasi perjalanan terbaik
-                </p>
-                <h2 className="font-editorial text-3xl sm:text-5xl font-normal text-[#0B2528]">
-                  Koleksi Ekspedisi Nusantara
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <h2 className="font-script text-4xl sm:text-[44px] font-normal leading-tight text-[#0B2528]">
+                  Destinasi Populer Nusantara
                 </h2>
+                <p className="font-jakarta text-sm text-[#2B2B28]/65">
+                  Pilihan terpopuler untuk perjalanan privat bersama Jelvanta
+                </p>
               </div>
 
               <Link
                 href="/destinations"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0B2528] hover:text-[#537C78] transition-colors"
+                className="group inline-flex items-center gap-2 font-jakarta text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0B2528] hover:text-[#537C78] transition-colors"
               >
-                <span>Lihat Semua ({daftarDestinasi.length})</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Lihat Semua Destinasi</span>
+                <ArrowRight className="w-4 h-4 text-[#C6A878] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
 
-            {sedangMemuat ? (
-              <div className="py-16 text-center text-sm text-[#2B2B28]/65">
-                Memuat koleksi ekspedisi Nusantara...
-              </div>
-            ) : pesanError ? (
-              <div className="p-8 rounded-2xl bg-[#F5F3ED] border border-red-300 text-center space-y-2">
-                <p className="text-sm font-semibold text-red-700">
-                  Tidak dapat terhubung ke server destinasi
-                </p>
-                <p className="text-xs text-[#2B2B28]/70">{pesanError}</p>
-              </div>
-            ) : destinasiUnggulan.length === 0 ? (
-              <div className="py-16 text-center text-sm text-[#2B2B28]/65">
-                Belum ada paket ekspedisi yang tersedia saat ini.
-              </div>
-            ) : (
-              <>
-                <div className="space-y-24">
-                  {destinasiUnggulan.map((item, index) => {
-                    const barisGenap = index % 2 === 1;
-                    const daftarFoto =
-                      item.galeri && item.galeri.length > 0
-                        ? item.galeri
-                        : [item.gambar];
-                    const indexAktif =
-                      (slidePerDestinasi[item.id] || 0) % daftarFoto.length;
+            <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+              {DESTINASI_POPULER.map((item, index) => {
+                const kartuAtas = index < 2;
+                return (
+                  <Link
+                    key={item.id}
+                    href="/destinations"
+                    className={`group relative overflow-hidden rounded-lg bg-[#0B2528] ${
+                      kartuAtas
+                        ? "md:col-span-3 h-[250px] sm:h-[300px]"
+                        : "md:col-span-2 h-[220px] sm:h-[245px]"
+                    }`}
+                  >
+                    <img
+                      src={item.gambar}
+                      alt={item.nama}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
 
-                    return (
-                      <div
-                        key={item.id}
-                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
-                      >
-                        <div
-                          className={`lg:col-span-7 overflow-hidden ${
-                            barisGenap ? "lg:order-2" : "lg:order-1"
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B2528]/80 via-[#0B2528]/15 to-transparent transition-opacity duration-500 group-hover:from-[#0B2528]/88" />
+
+                    <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 z-10">
+                      <div className="space-y-2">
+                        <div className="w-6 h-[1.5px] bg-[#C6A878] transition-all duration-500 group-hover:w-10" />
+                        <h3
+                          className={`font-editorial font-normal text-[#F5F3ED] leading-snug tracking-tight ${
+                            kartuAtas
+                              ? "text-2xl sm:text-[26px]"
+                              : "text-xl sm:text-[22px]"
                           }`}
                         >
-                          <div className="relative h-[340px] sm:h-[450px] w-full overflow-hidden group shadow-lg">
-                            {daftarFoto.map((fotoUrl, i) => (
-                              <img
-                                key={i}
-                                src={fotoUrl}
-                                alt={`${item.nama} ${i + 1}`}
-                                className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
-                                  i === indexAktif
-                                    ? "opacity-100 scale-100 z-10"
-                                    : "opacity-0 scale-105 z-0 pointer-events-none"
-                                }`}
-                              />
-                            ))}
-
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0B2528]/45 via-transparent to-[#0B2528]/15 z-20 pointer-events-none" />
-
-                            <div className="absolute top-5 left-5 z-30 px-4 py-1.5 rounded-full bg-[#F5F3ED]/95 text-[#0B2528] text-[11px] font-semibold uppercase tracking-widest shadow-sm">
-                              {item.kategori}
-                            </div>
-
-                            {daftarFoto.length > 1 && (
-                              <>
-                                <div className="absolute bottom-5 left-5 z-30 flex items-center gap-2">
-                                  {daftarFoto.map((_, dotIdx) => (
-                                    <button
-                                      key={dotIdx}
-                                      type="button"
-                                      onClick={() =>
-                                        pilihTitikFoto(item.id, dotIdx)
-                                      }
-                                      aria-label={`Pilih foto ${dotIdx + 1}`}
-                                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                                        dotIdx === indexAktif
-                                          ? "w-7 bg-[#F5F3ED]"
-                                          : "w-2 bg-[#F5F3ED]/45 hover:bg-[#F5F3ED]/80"
-                                      }`}
-                                    />
-                                  ))}
-                                </div>
-
-                                <div className="absolute bottom-4 right-5 z-30 flex items-center gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      geserFotoDestinasi(
-                                        item.id,
-                                        "kiri",
-                                        daftarFoto.length
-                                      )
-                                    }
-                                    aria-label="Foto sebelumnya"
-                                    className="w-10 h-10 rounded-full bg-[#0B2528]/75 backdrop-blur-md border border-[#F5F3ED]/25 text-[#F5F3ED] flex items-center justify-center hover:bg-[#C6A878] hover:text-[#0B2528] hover:border-[#C6A878] transition-all duration-300"
-                                  >
-                                    <ChevronLeft className="w-4 h-4" />
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      geserFotoDestinasi(
-                                        item.id,
-                                        "kanan",
-                                        daftarFoto.length
-                                      )
-                                    }
-                                    aria-label="Foto selanjutnya"
-                                    className="w-10 h-10 rounded-full bg-[#0B2528]/75 backdrop-blur-md border border-[#F5F3ED]/25 text-[#F5F3ED] flex items-center justify-center hover:bg-[#C6A878] hover:text-[#0B2528] hover:border-[#C6A878] transition-all duration-300"
-                                  >
-                                    <ChevronRight className="w-4 h-4" />
-                                  </button>
-                                </div>
-                              </>
-                            )}
-                          </div>
-                        </div>
-
-                        <div
-                          className={`lg:col-span-5 space-y-6 ${
-                            barisGenap ? "lg:order-1" : "lg:order-2"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-[#537C78] font-semibold">
-                            <span>{String(index + 1).padStart(2, "0")}</span>
-                            <span>{item.lokasi}</span>
-                          </div>
-
-                          <h3 className="font-editorial text-2xl sm:text-4xl font-normal text-[#0B2528] leading-snug">
-                            {item.nama}
-                          </h3>
-
-                          <p className="text-sm text-[#2B2B28]/75 leading-relaxed">
-                            {item.deskripsi}
-                          </p>
-
-                          <div className="flex items-center gap-6 pt-2 text-xs text-[#0B2528]/75">
-                            <span className="flex items-center gap-1.5">
-                              <Clock className="w-4 h-4 text-[#537C78]" />
-                              {item.durasi}
-                            </span>
-                            <span className="flex items-center gap-1.5">
-                              <Users className="w-4 h-4 text-[#537C78]" />
-                              Sisa {item.kuota} Kursi
-                            </span>
-                          </div>
-
-                          <div className="pt-5 border-t border-[#0B2528]/15 flex items-center justify-between">
-                            <div>
-                              <span className="block text-[10px] uppercase tracking-widest text-[#2B2B28]/50">
-                                Mulai Dari
-                              </span>
-                              <span className="text-lg font-bold text-[#0B2528]">
-                                {formatRupiah(item.harga)}
-                              </span>
-                              <span className="text-xs text-[#2B2B28]/50">
-                                {" "}
-                                / peserta
-                              </span>
-                            </div>
-
-                            <Link
-                              href={`/destinations/${item.slug}`}
-                              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0B2528] text-[#F5F3ED] text-xs font-semibold uppercase tracking-wider hover:bg-[#537C78] transition-all"
-                            >
-                              <span>Jelajahi</span>
-                              <ArrowUpRight className="w-4 h-4" />
-                            </Link>
-                          </div>
-                        </div>
+                          {item.nama}
+                        </h3>
                       </div>
-                    );
-                  })}
-                </div>
-
-                {daftarDestinasi.length > 3 && (
-                  <div className="mt-20 text-center">
-                    <Link
-                      href="/destinations"
-                      className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#0B2528] text-[#F5F3ED] text-xs font-bold uppercase tracking-widest hover:bg-[#537C78] transition-all"
-                    >
-                      <span>
-                        Jelajahi Seluruh {daftarDestinasi.length} Koleksi Ekspedisi
-                      </span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                )}
-              </>
-            )}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </section>
 
