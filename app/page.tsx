@@ -8,12 +8,9 @@ import Footer from "@/components/Footer";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Compass,
-  Shield,
   Calendar,
-  Mail,
-  Ticket,
+  Plane,
 } from "lucide-react";
 
 const SOROTAN_DESTINASI = [
@@ -82,6 +79,45 @@ const DESTINASI_POPULER = [
     nama: "Bromo",
     gambar:
       "https://images.unsplash.com/photo-1602154663343-89fe0bf541ab?q=80&w=1631&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  },
+];
+
+const TAHAP_PEMESANAN = [
+  {
+    id: "tahap-1",
+    label: "TAHAP 01 - PILIH DESTINASI",
+    judul: "Temukan perjalanan impian Anda",
+    deskripsi:
+      "Jelajahi koleksi ekspedisi Nusantara, tinjau rincian rute, fasilitas privat, serta ketersediaan kursi secara langsung.",
+    ikon: Compass,
+    warnaIkon: "bg-[#0B2528] text-[#F5F3ED]",
+    posisiKartu: "mt-[255px] xl:mt-[260px]",
+    posisiTitik: "left-[19%] top-[91%]",
+    warnaTitik: "bg-[#0B2528]/20 border-[#0B2528]",
+  },
+  {
+    id: "tahap-2",
+    label: "TAHAP 02 - RESERVASI",
+    judul: "Atur jadwal & lengkapi data",
+    deskripsi:
+      "Tentukan tanggal keberangkatan dan jumlah peserta melalui formulir pemesanan dengan perhitungan biaya yang transparan.",
+    ikon: Calendar,
+    warnaIkon: "bg-[#B39059] text-[#F5F3ED]",
+    posisiKartu: "mt-[180px] xl:mt-[185px]",
+    posisiTitik: "left-[50%] top-[77%]",
+    warnaTitik: "bg-[#C6A878]/35 border-[#B39059]",
+  },
+  {
+    id: "tahap-3",
+    label: "TAHAP 03 - KONFIRMASI",
+    judul: "Terima kode booking & berangkat",
+    deskripsi:
+      "Dapatkan kode pesanan resmi untuk memantau status tiket kapan saja melalui menu Cek Pesanan hingga hari keberangkatan.",
+    ikon: Plane,
+    warnaIkon: "bg-[#537C78] text-[#F5F3ED]",
+    posisiKartu: "mt-[110px] xl:mt-[114px]",
+    posisiTitik: "left-[81.5%] top-[14.4%]",
+    warnaTitik: "bg-[#537C78]/25 border-[#537C78]",
   },
 ];
 
@@ -352,101 +388,164 @@ export default function HomePage() {
         </section>
 
         <section
-          id="tentang"
-          className="bg-[#0B2528] text-[#F5F3ED] py-24 md:py-32"
+          id="cara-pesan"
+          className="bg-[#EFECE4] text-[#1E2623] py-16 md:py-20 border-t border-[#0B2528]/8"
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-16">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <p className="font-script text-2xl text-[#C6A878] mb-2">
-                Standar layanan kami
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-5xl font-normal">
-                Dedikasi Terhadap Kesempurnaan Perjalanan
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="p-8 rounded-2xl bg-[#0F3135] border border-[#537C78]/30 space-y-4">
-                <div className="w-12 h-12 rounded-full bg-[#C6A878]/15 border border-[#C6A878]/40 flex items-center justify-center">
-                  <Compass className="w-5 h-5 text-[#C6A878]" />
-                </div>
-                <h3 className="font-editorial text-2xl font-normal">
-                  Rute Ekspedisi Terkurasi
-                </h3>
-                <p className="text-sm text-[#F5F3ED]/75 leading-relaxed">
-                  Setiap jadwal perjalanan disusun secara cermat untuk menghadirkan pengalaman autentik di setiap sudut Nusantara.
+          <div className="max-w-7xl mx-auto px-6 md:px-12">
+            <div className="lg:hidden">
+              <div className="mb-10 space-y-2">
+                <h2 className="font-script text-4xl sm:text-[42px] font-normal leading-tight text-[#0B2528]">
+                  Cara Memesan Perjalanan
+                </h2>
+                <p className="font-jakarta text-sm text-[#2B2B28]/70 leading-relaxed max-w-md">
+                  Tiga langkah ringkas dari memilih destinasi hingga menerima tiket perjalanan Anda.
                 </p>
               </div>
 
-              <div className="p-8 rounded-2xl bg-[#0F3135] border border-[#537C78]/30 space-y-4">
-                <div className="w-12 h-12 rounded-full bg-[#C6A878]/15 border border-[#C6A878]/40 flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-[#C6A878]" />
-                </div>
-                <h3 className="font-editorial text-2xl font-normal">
-                  Akomodasi & Armada Privat
-                </h3>
-                <p className="text-sm text-[#F5F3ED]/75 leading-relaxed">
-                  Seluruh paket sudah mencakup penginapan resor pilihan, kapal Phinisi atau kendaraan privat, serta perlindungan perjalanan penuh.
+              <div className="relative space-y-5">
+                {TAHAP_PEMESANAN.map((tahap, index) => {
+                  const IconComponent = tahap.ikon;
+                  const bukanTerakhir = index < TAHAP_PEMESANAN.length - 1;
+                  return (
+                    <div key={tahap.id} className="relative flex gap-4 sm:gap-5">
+                      <div className="relative flex flex-col items-center shrink-0">
+                        <div
+                          className={`relative z-10 w-10 h-10 rounded-lg flex items-center justify-center shadow-xs ${tahap.warnaIkon}`}
+                        >
+                          <IconComponent className="w-[18px] h-[18px] stroke-[1.8]" />
+                        </div>
+                        {bukanTerakhir && (
+                          <div className="w-px flex-1 border-l border-dashed border-[#0B2528]/25 my-1.5" />
+                        )}
+                      </div>
+
+                      <div className="flex-1 rounded-xl bg-[#FAF8F3] border border-[#0B2528]/10 p-5 sm:p-6 shadow-[0_6px_20px_rgba(11,37,40,0.04)]">
+                        <p className="font-jakarta text-[10px] font-semibold uppercase tracking-[0.16em] text-[#537C78]">
+                          {tahap.label}
+                        </p>
+                        <h3 className="font-editorial italic text-xl sm:text-[22px] font-normal text-[#0B2528] mt-1.5 leading-snug">
+                          {tahap.judul}
+                        </h3>
+                        <p className="font-jakarta text-[13px] sm:text-sm text-[#2B2B28]/75 leading-relaxed mt-2">
+                          {tahap.deskripsi}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-8">
+                <Link
+                  href="/kontak"
+                  className="group inline-flex items-center gap-2 font-jakarta text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0B2528] hover:text-[#537C78] transition-colors"
+                >
+                  <span>Butuh bantuan? Hubungi Tim Kami</span>
+                  <ArrowRight className="w-4 h-4 text-[#C6A878] transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="hidden lg:block relative rounded-2xl bg-[#FAF8F3] border border-[#0B2528]/10 overflow-hidden h-[590px] xl:h-[600px] shadow-[0_12px_40px_rgba(11,37,40,0.04)]">
+              <div className="absolute inset-0 pointer-events-none z-0">
+                <div className="absolute inset-y-0 left-[20%] w-px bg-[#0B2528]/[0.05]" />
+                <div className="absolute inset-y-0 left-[40%] w-px bg-[#0B2528]/[0.05]" />
+                <div className="absolute inset-y-0 left-[60%] w-px bg-[#0B2528]/[0.05]" />
+                <div className="absolute inset-y-0 left-[80%] w-px bg-[#0B2528]/[0.05]" />
+              </div>
+
+              <svg
+                viewBox="0 0 1000 500"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full pointer-events-none z-0"
+              >
+                <defs>
+                  <linearGradient
+                    id="alurPesanGrad"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stopColor="#537C78" stopOpacity="0.03" />
+                    <stop offset="52%" stopColor="#C6A878" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#C6A878" stopOpacity="0.16" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 0 490 Q 95 476 190 455 C 304 430 410 416.5 500 385 S 705 110.5 815 72 S 965 22 1000 12 L 1000 500 L 0 500 Z"
+                  fill="url(#alurPesanGrad)"
+                />
+                <path
+                  d="M 0 490 Q 95 476 190 455 C 304 430 410 416.5 500 385 S 705 110.5 815 72 S 965 22 1000 12"
+                  fill="none"
+                  stroke="#0B2528"
+                  strokeOpacity="0.22"
+                  strokeWidth="1.4"
+                  strokeDasharray="5 6"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+
+              {TAHAP_PEMESANAN.map((tahap) => (
+                <span
+                  key={`${tahap.id}-titik`}
+                  aria-hidden="true"
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-10 w-3.5 h-3.5 rounded-[4px] border pointer-events-none ${tahap.posisiTitik} ${tahap.warnaTitik}`}
+                />
+              ))}
+
+              <div className="absolute top-10 left-10 xl:top-12 xl:left-12 z-20 max-w-[390px]">
+                <h2 className="font-script text-[42px] xl:text-[46px] font-normal leading-[1.12] text-[#0B2528]">
+                  Cara Memesan Perjalanan
+                </h2>
+                <p className="font-jakarta text-sm text-[#2B2B28]/70 mt-2.5 leading-relaxed">
+                  Tiga langkah ringkas dari memilih destinasi hingga menerima tiket perjalanan Anda.
                 </p>
               </div>
 
-              <div className="p-8 rounded-2xl bg-[#0F3135] border border-[#537C78]/30 space-y-4">
-                <div className="w-12 h-12 rounded-full bg-[#C6A878]/15 border border-[#C6A878]/40 flex items-center justify-center">
-                  <Calendar className="w-5 h-5 text-[#C6A878]" />
-                </div>
-                <h3 className="font-editorial text-2xl font-normal">
-                  Reservasi Mudah & Transparan
-                </h3>
-                <p className="text-sm text-[#F5F3ED]/75 leading-relaxed">
-                  Pesan jadwal keberangkatan langsung melalui website dan pantau status tiket elektronik Anda kapan saja.
-                </p>
+              <div className="relative z-20 grid grid-cols-3 gap-6 xl:gap-8 px-10 xl:px-12 h-full pointer-events-none">
+                {TAHAP_PEMESANAN.map((tahap) => {
+                  const IconComponent = tahap.ikon;
+                  return (
+                    <div
+                      key={tahap.id}
+                      className={`self-start pointer-events-auto ${tahap.posisiKartu}`}
+                    >
+                      <div className="rounded-xl bg-white/95 border border-[#0B2528]/10 p-6 xl:p-7 shadow-[0_14px_34px_rgba(11,37,40,0.06)] hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(11,37,40,0.1)] transition-all duration-500">
+                        <div
+                          className={`w-10 h-10 rounded-lg flex items-center justify-center mb-4 ${tahap.warnaIkon}`}
+                        >
+                          <IconComponent className="w-[18px] h-[18px] stroke-[1.8]" />
+                        </div>
+
+                        <p className="font-jakarta text-[10px] font-semibold uppercase tracking-[0.16em] text-[#537C78]">
+                          {tahap.label}
+                        </p>
+
+                        <h3 className="font-editorial italic text-[21px] xl:text-[23px] font-normal text-[#0B2528] mt-1.5 leading-snug">
+                          {tahap.judul}
+                        </h3>
+
+                        <p className="font-jakarta text-[13px] text-[#2B2B28]/75 leading-[1.65] mt-2">
+                          {tahap.deskripsi}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </div>
 
-            <div className="mt-12 text-center">
-              <Link
-                href="/tentang"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C6A878] hover:text-[#F5F3ED] transition-colors"
-              >
-                <span>Kenali Kisah & Filosofi Kami</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="kontak"
-          className="bg-[#0B2528] max-w-7xl mx-auto px-6 md:px-16 pb-24"
-        >
-          <div className="rounded-3xl bg-[#0F3135] border border-[#C6A878]/40 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="space-y-3 max-w-xl">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#C6A878]">
-                Konsultasi Perjalanan
-              </p>
-              <h2 className="font-editorial text-2xl sm:text-4xl font-normal text-[#F5F3ED]">
-                Rencanakan Liburan Impian Anda Bersama Tim Kami
-              </h2>
-              <p className="text-sm text-[#F5F3ED]/75">
-                Tim perancang perjalanan Jelvanta siap membantu menyusun jadwal keberangkatan privat maupun grup sesuai kebutuhan Anda.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-              <Link
-                href="/kontak"
-                className="px-6 py-3.5 rounded-full bg-[#C6A878] text-[#0B2528] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#F5F3ED] transition-all"
-              >
-                <Mail className="w-4 h-4" />
-                Kirim Pesan Konsultasi
-              </Link>
-              <Link
-                href="/booking"
-                className="px-6 py-3.5 rounded-full border border-[#C6A878] text-[#F5F3ED] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#C6A878] hover:text-[#0B2528] transition-all"
-              >
-                <Ticket className="w-4 h-4" />
-                Cek Status Pesanan
-              </Link>
+              <div className="absolute bottom-9 right-10 xl:bottom-11 xl:right-12 z-20">
+                <Link
+                  href="/kontak"
+                  className="group inline-flex items-center gap-2 font-jakarta text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#0B2528] hover:text-[#537C78] transition-colors"
+                >
+                  <span>Butuh bantuan? Hubungi Tim Kami</span>
+                  <ArrowRight className="w-4 h-4 text-[#C6A878] transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
