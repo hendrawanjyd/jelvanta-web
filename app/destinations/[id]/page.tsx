@@ -16,7 +16,6 @@ import {
   MapPin,
   Clock,
   Users,
-  Star,
   CheckCircle2,
   ArrowLeft,
   CreditCard,
@@ -32,6 +31,7 @@ function KontenDetailDestinasi() {
   const [destinasi, setDestinasi] = useState<Destination | null>(null);
   const [sedangMemuat, setSedangMemuat] = useState(true);
   const [errorMuat, setErrorMuat] = useState<string | null>(null);
+  const [fotoAktif, setFotoAktif] = useState(0);
 
   const [namaPemesan, setNamaPemesan] = useState("");
   const [email, setEmail] = useState("");
@@ -46,6 +46,12 @@ function KontenDetailDestinasi() {
   const [errorForm, setErrorForm] = useState<string | null>(null);
 
   const tanggalHariIni = new Date().toISOString().split("T")[0];
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const frame = requestAnimationFrame(() => window.scrollTo(0, 0));
+    return () => cancelAnimationFrame(frame);
+  }, [slugDestinasi]);
 
   useEffect(() => {
     const userTersimpan = getStoredUser();
@@ -65,6 +71,7 @@ function KontenDetailDestinasi() {
       try {
         setSedangMemuat(true);
         setErrorMuat(null);
+        setFotoAktif(0);
         const data = await getDestinationBySlug(slugDestinasi);
         if (aktif) {
           setDestinasi(data);
@@ -74,7 +81,7 @@ function KontenDetailDestinasi() {
           setErrorMuat(
             err instanceof Error
               ? err.message
-              : "Destinasi tidak ditemukan atau gagal dimuat"
+              : "Paket wisata tidak ditemukan atau gagal dimuat"
           );
         }
       } finally {
@@ -93,37 +100,50 @@ function KontenDetailDestinasi() {
 
   if (sedangMemuat) {
     return (
-      <div className="min-h-screen bg-[#0B2528] text-[#F5F3ED] flex items-center justify-center">
-        <p className="text-sm tracking-widest uppercase text-[#C6A878]">
-          Memuat Informasi Destinasi...
-        </p>
+      <div className="min-h-screen bg-[#FAF8F3] text-[#0B2528] flex flex-col">
+        <Navbar />
+        <div className="flex-1 flex items-center justify-center">
+          <p className="font-jakarta text-xs tracking-[0.18em] uppercase text-[#537C78]">
+            Memuat Detail Paket & Spot Wisata...
+          </p>
+        </div>
+        <Footer />
       </div>
     );
   }
 
   if (errorMuat || !destinasi) {
     return (
-      <div className="min-h-screen bg-[#0B2528] text-[#F5F3ED] flex flex-col items-center justify-center px-6 text-center space-y-5">
-        <AlertCircle className="w-10 h-10 text-[#C6A878]" />
-        <div className="space-y-2 max-w-md">
-          <h1 className="font-editorial text-3xl font-normal">
-            Destinasi Tidak Tersedia
-          </h1>
-          <p className="text-sm text-[#F5F3ED]/70">
-            {errorMuat || "Paket perjalanan yang Anda cari tidak ditemukan."}
-          </p>
+      <div className="min-h-screen bg-[#FAF8F3] text-[#0B2528] flex flex-col">
+        <Navbar />
+        <div className="flex-1 flex flex-col items-center justify-center px-6 text-center space-y-5 py-32">
+          <AlertCircle className="w-10 h-10 text-[#C6A878]" />
+          <div className="space-y-2 max-w-md">
+            <h1 className="font-editorial text-3xl font-normal">
+              Paket Wisata Tidak Tersedia
+            </h1>
+            <p className="font-jakarta text-sm text-[#2B2B28]/70">
+              {errorMuat || "Paket perjalanan yang Anda cari tidak ditemukan."}
+            </p>
+          </div>
+          <Link
+            href="/destinations"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0B2528] text-[#F5F3ED] font-jakarta text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#537C78] transition-all"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Kembali ke Daftar Destinasi
+          </Link>
         </div>
-        <Link
-          href="/#paket"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#C6A878] text-[#0B2528] text-xs font-bold uppercase tracking-wider hover:bg-[#F5F3ED] transition-all"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Kembali ke Koleksi Ekspedisi
-        </Link>
+        <Footer />
       </div>
     );
   }
 
+  const daftarFoto =
+    destinasi.galeri && destinasi.galeri.length > 0
+      ? destinasi.galeri
+      : [destinasi.gambar];
+  const fotoUtama = daftarFoto[fotoAktif] || destinasi.gambar;
   const kuotaHabis = destinasi.kuota <= 0;
   const totalHarga = destinasi.harga * jumlahPeserta;
 
@@ -159,120 +179,155 @@ function KontenDetailDestinasi() {
   };
 
   return (
-    <>
-      <div className="relative h-[55vh] w-full overflow-hidden">
-        <img
-          src={destinasi.gambar}
-          alt={destinasi.nama}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2528] via-[#0B2528]/50 to-transparent" />
+    <div className="min-h-screen bg-[#FAF8F3] text-[#1E2623]">
+      <Navbar />
 
-        <div className="absolute bottom-8 left-0 right-0 max-w-7xl mx-auto px-6 md:px-12">
+      <section className="bg-[#EFECE4] border-b border-[#0B2528]/10 pt-28 pb-10 md:pt-32">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-5">
           <Link
-            href="/#paket"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#C6A878] hover:text-[#F5F3ED] mb-4 transition-colors"
+            href="/destinations"
+            className="inline-flex items-center gap-2 font-jakarta text-[11px] font-bold uppercase tracking-[0.14em] text-[#0B2528] hover:text-[#537C78] transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Kembali ke Koleksi Ekspedisi
+            <ArrowLeft className="w-4 h-4 text-[#C6A878]" />
+            Kembali ke Daftar Paket Wisata
           </Link>
-          <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="px-3.5 py-1 rounded-full bg-[#537C78]/40 border border-[#537C78] text-xs font-medium">
-              {destinasi.kategori}
-            </span>
-            <span className="flex items-center gap-1 text-xs font-semibold text-[#C6A878]">
-              <Star className="w-4 h-4 fill-[#C6A878]" />
-              {destinasi.rating} Penilaian Eksklusif
-            </span>
-          </div>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-normal">
-            {destinasi.nama}
-          </h1>
-        </div>
-      </div>
 
-      <main className="max-w-7xl mx-auto px-6 md:px-12 py-12 grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="space-y-2 max-w-3xl">
+            <p className="font-jakarta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#537C78]">
+              {destinasi.kategori} - {destinasi.lokasi}
+            </p>
+            <h1 className="font-editorial text-3xl sm:text-5xl font-normal text-[#0B2528] leading-tight">
+              {destinasi.nama}
+            </h1>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
+            <div className="lg:col-span-9 relative h-[300px] sm:h-[430px] rounded-xl overflow-hidden bg-[#0B2528]">
+              <img
+                src={fotoUtama}
+                alt={destinasi.nama}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {daftarFoto.length > 1 && (
+              <div className="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-3">
+                {daftarFoto.slice(0, 3).map((url, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setFotoAktif(idx)}
+                    className={`relative h-24 sm:h-28 lg:h-[135px] rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                      fotoAktif === idx
+                        ? "border-[#0B2528]"
+                        : "border-transparent opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <img
+                      src={url}
+                      alt={`${destinasi.nama} ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <main className="max-w-7xl mx-auto px-6 md:px-12 py-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 space-y-10">
-          <div className="flex flex-wrap gap-6 p-6 rounded-2xl bg-[#0F3135] border border-[#537C78]/30">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-xl bg-white border border-[#0B2528]/10">
             <div className="flex items-center gap-3">
-              <MapPin className="w-5 h-5 text-[#C6A878]" />
+              <MapPin className="w-5 h-5 text-[#537C78] shrink-0" />
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-[#F5F3ED]/50">
-                  Lokasi Tujuan
+                <p className="font-jakarta text-[10px] uppercase tracking-[0.14em] text-[#2B2B28]/50">
+                  Destinasi
                 </p>
-                <p className="text-sm font-semibold">{destinasi.lokasi}</p>
+                <p className="font-jakarta text-sm font-semibold text-[#0B2528]">
+                  {destinasi.lokasi}
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Clock className="w-5 h-5 text-[#C6A878]" />
+              <Clock className="w-5 h-5 text-[#537C78] shrink-0" />
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-[#F5F3ED]/50">
-                  Durasi Perjalanan
+                <p className="font-jakarta text-[10px] uppercase tracking-[0.14em] text-[#2B2B28]/50">
+                  Durasi Paket
                 </p>
-                <p className="text-sm font-semibold">{destinasi.durasi}</p>
+                <p className="font-jakarta text-sm font-semibold text-[#0B2528]">
+                  {destinasi.durasi}
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <Users className="w-5 h-5 text-[#C6A878]" />
+              <Users className="w-5 h-5 text-[#537C78] shrink-0" />
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-[#F5F3ED]/50">
-                  Kapasitas Maksimal
+                <p className="font-jakarta text-[10px] uppercase tracking-[0.14em] text-[#2B2B28]/50">
+                  Ketersediaan
                 </p>
-                <p className="text-sm font-semibold">
+                <p className="font-jakarta text-sm font-semibold text-[#0B2528]">
                   {kuotaHabis ? "Kuota Penuh" : `Sisa ${destinasi.kuota} Kursi`}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="space-y-4">
-            <h2 className="font-editorial text-2xl font-normal text-[#C6A878]">
-              Gambaran Perjalanan
+          <div className="space-y-3">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#0B2528]">
+              Gambaran Paket Perjalanan
             </h2>
-            <p className="text-sm sm:text-base text-[#F5F3ED]/80 leading-relaxed">
+            <p className="font-jakarta text-sm sm:text-[15px] text-[#2B2B28]/80 leading-relaxed">
               {destinasi.deskripsi}
             </p>
           </div>
 
-          {destinasi.fasilitas && destinasi.fasilitas.length > 0 && (
+          {destinasi.itinerary && destinasi.itinerary.length > 0 && (
             <div className="space-y-4">
-              <h2 className="font-editorial text-2xl font-normal text-[#C6A878]">
-                Fasilitas yang Termasuk
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {destinasi.fasilitas.map((fas, idx) => (
+              <div className="space-y-1">
+                <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#0B2528]">
+                  Spot Wisata & Rute Perjalanan
+                </h2>
+                <p className="font-jakarta text-xs sm:text-sm text-[#2B2B28]/65">
+                  Rangkaian lokasi dan kegiatan yang akan Anda kunjungi selama paket berlangsung.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                {destinasi.itinerary.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-[#0F3135] border border-[#537C78]/25 text-sm"
+                    className="p-5 sm:p-6 rounded-xl bg-white border border-[#0B2528]/10 space-y-1.5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#C6A878] shrink-0" />
-                    <span>{fas}</span>
+                    <span className="font-jakarta text-[11px] font-bold uppercase tracking-[0.16em] text-[#537C78]">
+                      {item.hari}
+                    </span>
+                    <h3 className="font-editorial text-xl font-normal text-[#0B2528]">
+                      {item.judul}
+                    </h3>
+                    <p className="font-jakarta text-sm text-[#2B2B28]/75 leading-relaxed">
+                      {item.kegiatan}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {destinasi.itinerary && destinasi.itinerary.length > 0 && (
+          {destinasi.fasilitas && destinasi.fasilitas.length > 0 && (
             <div className="space-y-4">
-              <h2 className="font-editorial text-2xl font-normal text-[#C6A878]">
-                Rencana Perjalanan Harian
+              <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#0B2528]">
+                Fasilitas Termasuk
               </h2>
-              <div className="space-y-4">
-                {destinasi.itinerary.map((item, idx) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {destinasi.fasilitas.map((fas, idx) => (
                   <div
                     key={idx}
-                    className="p-6 rounded-2xl bg-[#0F3135] border border-[#537C78]/30 space-y-2"
+                    className="flex items-center gap-3 p-4 rounded-xl bg-white border border-[#0B2528]/10 font-jakarta text-sm text-[#0B2528]"
                   >
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#C6A878]">
-                      {item.hari}
-                    </span>
-                    <h3 className="font-editorial text-xl font-normal">
-                      {item.judul}
-                    </h3>
-                    <p className="text-sm text-[#F5F3ED]/75 leading-relaxed">
-                      {item.kegiatan}
-                    </p>
+                    <CheckCircle2 className="w-4 h-4 text-[#537C78] shrink-0" />
+                    <span>{fas}</span>
                   </div>
                 ))}
               </div>
@@ -281,29 +336,31 @@ function KontenDetailDestinasi() {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="sticky top-28 p-7 rounded-3xl bg-[#0F3135] border border-[#C6A878]/40 shadow-2xl space-y-6">
-            <div className="pb-5 border-b border-[#537C78]/30">
-              <span className="text-xs uppercase tracking-wider text-[#F5F3ED]/60">
+          <div className="sticky top-28 p-6 sm:p-7 rounded-2xl bg-white border border-[#0B2528]/15 shadow-[0_12px_34px_rgba(11,37,40,0.06)] space-y-6">
+            <div className="pb-5 border-b border-[#0B2528]/10">
+              <span className="font-jakarta text-[11px] uppercase tracking-[0.14em] text-[#2B2B28]/55">
                 Harga Paket Mulai
               </span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl font-bold text-[#C6A878]">
+                <span className="font-jakarta text-2xl font-bold text-[#0B2528]">
                   {formatRupiah(destinasi.harga)}
                 </span>
-                <span className="text-xs text-[#F5F3ED]/60">/ peserta</span>
+                <span className="font-jakarta text-xs text-[#2B2B28]/55">
+                  / peserta
+                </span>
               </div>
             </div>
 
             {errorForm && (
-              <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-400/40 text-xs text-red-200 flex items-start gap-2.5">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-300" />
+              <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 font-jakarta text-xs text-red-700 flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
                 <span>{errorForm}</span>
               </div>
             )}
 
             <form onSubmit={handleSubmitBooking} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                   Nama Lengkap Pemesan
                 </label>
                 <input
@@ -312,12 +369,12 @@ function KontenDetailDestinasi() {
                   placeholder="Masukkan nama sesuai identitas"
                   value={namaPemesan}
                   onChange={(e) => setNamaPemesan(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-sm text-[#F5F3ED] focus:outline-none focus:border-[#C6A878]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-sm text-[#0B2528] focus:outline-none focus:border-[#0B2528]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                   Alamat Email Aktif
                 </label>
                 <input
@@ -326,12 +383,12 @@ function KontenDetailDestinasi() {
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-sm text-[#F5F3ED] focus:outline-none focus:border-[#C6A878]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-sm text-[#0B2528] focus:outline-none focus:border-[#0B2528]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                   Nomor Telepon / WhatsApp
                 </label>
                 <input
@@ -340,13 +397,13 @@ function KontenDetailDestinasi() {
                   placeholder="0812xxxxxxxx"
                   value={telepon}
                   onChange={(e) => setTelepon(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-sm text-[#F5F3ED] focus:outline-none focus:border-[#C6A878]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-sm text-[#0B2528] focus:outline-none focus:border-[#0B2528]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                  <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                     Tanggal Berangkat
                   </label>
                   <input
@@ -355,12 +412,12 @@ function KontenDetailDestinasi() {
                     min={tanggalHariIni}
                     value={tanggalBerangkat}
                     onChange={(e) => setTanggalBerangkat(e.target.value)}
-                    className="w-full px-3 py-3 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-xs text-[#F5F3ED] focus:outline-none focus:border-[#C6A878]"
+                    className="w-full px-3 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-xs text-[#0B2528] focus:outline-none focus:border-[#0B2528]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                  <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                     Jumlah Peserta
                   </label>
                   <input
@@ -375,19 +432,19 @@ function KontenDetailDestinasi() {
                       const batas = Math.max(1, destinasi.kuota);
                       setJumlahPeserta(Math.min(batas, Math.max(1, nilai)));
                     }}
-                    className="w-full px-4 py-3 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-sm text-[#F5F3ED] focus:outline-none focus:border-[#C6A878] disabled:opacity-50"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-sm text-[#0B2528] focus:outline-none focus:border-[#0B2528] disabled:opacity-50"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                   Metode Pembayaran
                 </label>
                 <select
                   value={metodePembayaran}
                   onChange={(e) => setMetodePembayaran(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-sm text-[#F5F3ED] focus:outline-none focus:border-[#C6A878]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-sm text-[#0B2528] focus:outline-none focus:border-[#0B2528]"
                 >
                   <option value="Transfer Bank Virtual Account">
                     Transfer Bank Virtual Account
@@ -402,7 +459,7 @@ function KontenDetailDestinasi() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#F5F3ED]/80 mb-1.5">
+                <label className="block font-jakarta text-xs font-medium text-[#0B2528] mb-1.5">
                   Catatan Khusus (Opsional)
                 </label>
                 <textarea
@@ -410,70 +467,66 @@ function KontenDetailDestinasi() {
                   placeholder="Permintaan makanan khusus atau penjemputan..."
                   value={catatan}
                   onChange={(e) => setCatatan(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0B2528] border border-[#537C78]/50 text-sm text-[#F5F3ED] focus:outline-none focus:border-[#C6A878]"
+                  className="w-full px-3.5 py-2 rounded-lg bg-[#FAF8F3] border border-[#0B2528]/15 font-jakarta text-sm text-[#0B2528] focus:outline-none focus:border-[#0B2528]"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#0B2528] border border-[#537C78]/30 space-y-2">
-                <div className="flex justify-between text-xs text-[#F5F3ED]/70">
+              <div className="p-4 rounded-xl bg-[#F5F3ED] border border-[#0B2528]/10 space-y-2">
+                <div className="flex justify-between font-jakarta text-xs text-[#2B2B28]/70">
                   <span>
                     {formatRupiah(destinasi.harga)} x {jumlahPeserta} Peserta
                   </span>
                   <span>{formatRupiah(totalHarga)}</span>
                 </div>
-                <div className="flex justify-between text-xs text-[#F5F3ED]/70">
+                <div className="flex justify-between font-jakarta text-xs text-[#2B2B28]/70">
                   <span>Pajak & Layanan Prioritas</span>
-                  <span className="text-[#C6A878]">Termasuk</span>
+                  <span className="text-[#537C78] font-medium">Termasuk</span>
                 </div>
-                <div className="pt-2 border-t border-[#537C78]/30 flex justify-between items-center font-bold">
+                <div className="pt-2 border-t border-[#0B2528]/10 flex justify-between items-center font-jakarta font-bold text-[#0B2528]">
                   <span className="text-sm">Total Pembayaran</span>
-                  <span className="text-lg text-[#C6A878]">
-                    {formatRupiah(totalHarga)}
-                  </span>
+                  <span className="text-lg">{formatRupiah(totalHarga)}</span>
                 </div>
               </div>
 
               <button
                 type="submit"
                 disabled={sedangMemproses || kuotaHabis}
-                className="w-full py-4 rounded-full bg-[#C6A878] text-[#0B2528] text-xs font-bold uppercase tracking-widest hover:bg-[#F5F3ED] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3.5 rounded-lg bg-[#0B2528] text-[#F5F3ED] font-jakarta text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#537C78] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
-                <CreditCard className="w-4 h-4" />
+                <CreditCard className="w-4 h-4 text-[#C6A878]" />
                 {kuotaHabis
                   ? "Kuota Penuh"
                   : sedangMemproses
                     ? "Memproses Reservasi..."
-                    : "Konfirmasi Reservasi Sekarang"}
+                    : "Konfirmasi Reservasi"}
               </button>
 
-              <p className="text-[11px] text-center text-[#F5F3ED]/50 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#C6A878]" />
+              <p className="font-jakarta text-[11px] text-center text-[#2B2B28]/55 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#537C78]" />
                 Data pesanan dijamin aman dan terenkripsi
               </p>
             </form>
           </div>
         </div>
       </main>
-    </>
+
+      <Footer />
+    </div>
   );
 }
 
 export default function DetailDestinasiPage() {
   return (
-    <div className="min-h-screen bg-[#0B2528] text-[#F5F3ED]">
-      <Navbar />
-      <Suspense
-        fallback={
-          <div className="min-h-screen bg-[#0B2528] text-[#F5F3ED] flex items-center justify-center">
-            <p className="text-sm tracking-widest uppercase text-[#C6A878]">
-              Memuat Informasi Destinasi...
-            </p>
-          </div>
-        }
-      >
-        <KontenDetailDestinasi />
-      </Suspense>
-      <Footer />
-    </div>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#FAF8F3] text-[#0B2528] flex items-center justify-center">
+          <p className="font-jakarta text-xs tracking-[0.18em] uppercase text-[#537C78]">
+            Memuat Informasi Paket...
+          </p>
+        </div>
+      }
+    >
+      <KontenDetailDestinasi />
+    </Suspense>
   );
 }

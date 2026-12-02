@@ -351,7 +351,7 @@ export default function HomePage() {
                 return (
                   <Link
                     key={item.id}
-                    href="/destinations"
+                    href={`/destinations?destinasi=${encodeURIComponent(item.nama)}`}
                     className={`group relative overflow-hidden rounded-lg bg-[#0B2528] ${
                       kartuAtas
                         ? "md:col-span-3 h-[250px] sm:h-[300px]"
